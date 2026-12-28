@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ns_bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <!-- Header -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="নূর শিল্ড"
+            android:textColor="@color/ns_obsidian"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:layout_marginBottom="16dp"
+            android:text="Settings, Private DNS ও অশ্লীল অনুসন্ধান সময়-লক"
+            android:textColor="@color/ns_muted"
+            android:textSize="13sp" />
+
+        <!-- Status / Active Lock Card -->
+        <LinearLayout
+            android:id="@+id/cardLockStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card_dark"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:id="@+id/tvStatusLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="অবস্থা: লক এখনো চালু হয়নি"
+                android:textColor="@color/ns_mint"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvCountdownMain"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:fontFamily="monospace"
+                android:text="০০ দিন  ০০:০০:০০"
+                android:textColor="@color/ns_white"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvExpiresAt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="নিচে অনুমতিগুলো চালু করে সময় নির্ধারণ করুন।"
+                android:textColor="#C9DDD5"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tvBlockedCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="প্রতিরোধকৃত চেষ্টা: ০ বার"
+                android:textColor="#A7BDB4"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Permissions & DNS Step Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ধাপ ১: প্রয়োজনীয় অনুমতি ও DNS বসান"
+                android:textColor="@color/ns_obsidian"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvAccessibilityStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Accessibility Service: বন্ধ"
+                android:textColor="@color/ns_danger"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnEnableAccessibility"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:backgroundTint="@color/ns_emerald"
+                android:text="Accessibility সার্ভিস চালু করুন"
+                android:textAllCaps="false"
+                android:textColor="@color/ns_white"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tvAdminStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Device Admin (আনইনস্টল লক): বন্ধ"
+                android:textColor="@color/ns_danger"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnEnableAdmin"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:backgroundTint="@color/ns_obsidian"
+                android:text="আনইনস্টল সুরক্ষা চালু করুন"
+                android:textAllCaps="false"
+                android:textColor="@color/ns_white"
+                android:textSize="14sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_card_warning"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="লক করার আগে Private DNS বসিয়ে নিন:"
+                    android:textColor="@color/ns_obsidian"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="monospace"
+                    android:text="family.adguard-dns.com"
+                    android:textColor="@color/ns_emerald"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnCopyDns"
+                    android:layout_width="match_parent"
+                    android:layout_height="42dp"
+                    android:layout_marginTop="8dp"
+                    android:backgroundTint="@color/ns_emerald"
+                    android:text="DNS ঠিকানা কপি করুন"
+                    android:textAllCaps="false"
+                    android:textColor="@color/ns_white"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:lineSpacingMultiplier="1.3"
+                android:text="টিপস (Android 13/14+): Accessibility অন করতে না দিলে App Info → উপরের ⋮ মেনু → Allow restricted settings চালু করে নিন।"
+                android:textColor="@color/ns_muted"
+                android:textSize="11.5sp" />
+        </LinearLayout>
+
+        <!-- Time Lock Setup Card -->
+        <LinearLayout
+            android:id="@+id/cardSetupLock"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ধাপ ২: সময়-লক চালু করুন"
+                android:textColor="@color/ns_obsidian"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="সময়সীমা (দিন):"
+                android:textColor="@color/ns_ink"
+                android:textSize="13sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnDay1"
+                    android:layout_width="0dp"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="@color/ns_bg"
+                    android:text="১ দিন"
+                    android:textColor="@color/ns_obsidian"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/btnDay7"
+                    android:layout_width="0dp"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="@color/ns_emerald"
+                    android:text="৭ দিন"
+                    android:textColor="@color/ns_white"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/btnDay30"
+                    android:layout_width="0dp"
+                    android:layout_height="42dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="@color/ns_bg"
+                    android:text="৩০ দিন"
+                    android:textColor="@color/ns_obsidian"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <EditText
+                android:id="@+id/etCustomDays"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="8dp"
+                android:hint="নিজের দিন লিখুন (১–৩৬৫, ঐচ্ছিক)"
+                android:inputType="number"
+                android:textColor="@color/ns_obsidian"
+                android:textSize="14sp" />
+
+            <CheckBox
+                android:id="@+id/cbLockFullSettings"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:checked="true"
+                android:text="সম্পূর্ণ Settings অ্যাপ লক করুন (সর্বোচ্চ কঠোর)"
+                android:textColor="@color/ns_ink"
+                android:textSize="13sp" />
+
+            <CheckBox
+                android:id="@+id/cbLockPrivateDns"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="Private DNS, Device Admin ও আনইনস্টল পেজ লক করুন"
+                android:textColor="@color/ns_ink"
+                android:textSize="13sp" />
+
+            <CheckBox
+                android:id="@+id/cbKeywordBlock"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="ব্রাউজারে অশ্লীল শব্দ সার্চ করলে ব্লক করুন"
+                android:textColor="@color/ns_ink"
+                android:textSize="13sp" />
+
+            <CheckBox
+                android:id="@+id/cbConfirm"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="আমি বুঝেছি: মেয়াদ শেষ হওয়ার আগে আমি নিজে এটি বন্ধ করতে পারব না।"
+                android:textColor="@color/ns_danger"
+                android:textSize="12.5sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnStartLock"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="12dp"
+                android:backgroundTint="@color/ns_emerald"
+                android:text="কঠোর সময়-লক চালু করুন"
+                android:textAllCaps="false"
+                android:textColor="@color/ns_white"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

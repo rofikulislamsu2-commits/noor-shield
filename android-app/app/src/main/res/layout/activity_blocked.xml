@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ns_obsidian"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="28dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="নূর শিল্ড"
+        android:textColor="@color/ns_mint"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:gravity="center"
+        android:text="এই অংশটি এখন ব্লক করা আছে"
+        android:textColor="@color/ns_white"
+        android:textSize="26sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvBlockReason"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:lineSpacingMultiplier="1.35"
+        android:text="নির্ধারিত সময় শেষ না হওয়া পর্যন্ত এটি পরিবর্তন বা খোলা যাবে না।"
+        android:textColor="#D1E4DC"
+        android:textSize="15sp" />
+
+    <TextView
+        android:id="@+id/tvBlockCountdown"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="28dp"
+        android:fontFamily="monospace"
+        android:text="০০ দিন  ০০:০০:০০"
+        android:textColor="@color/ns_mint"
+        android:textSize="22sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="মেয়াদ শেষ হতে বাকি"
+        android:textColor="#A7BDB4"
+        android:textSize="12sp" />
+
+    <Button
+        android:id="@+id/btnReturnHome"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="34dp"
+        android:backgroundTint="@color/ns_white"
+        android:text="হোম স্ক্রিনে ফিরে যান"
+        android:textAllCaps="false"
+        android:textColor="@color/ns_obsidian"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+</LinearLayout>

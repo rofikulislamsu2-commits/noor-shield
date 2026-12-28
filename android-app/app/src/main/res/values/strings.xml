@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">নূর শিল্ড</string>
+    <string name="accessibility_label">নূর শিল্ড সুরক্ষা সার্ভিস</string>
+    <string name="accessibility_description">নির্ধারিত সময় পর্যন্ত Settings, Private DNS পরিবর্তন, অ্যাপ আনইনস্টল এবং ব্রাউজারে অশ্লীল অনুসন্ধান প্রতিরোধ করে।</string>
+    <string name="device_admin_label">নূর শিল্ড আনইনস্টল সুরক্ষা</string>
+    <string name="device_admin_disable_warning">সতর্কতা: সময়-লক সক্রিয় থাকা অবস্থায় আনইনস্টল সুরক্ষা বন্ধ করা যাবে না।</string>
+</resources>

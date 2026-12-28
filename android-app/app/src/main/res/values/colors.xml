@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ns_bg">#F6F8F7</color>
+    <color name="ns_surface">#FFFFFF</color>
+    <color name="ns_border">#E1E7E4</color>
+    <color name="ns_emerald">#0F6A52</color>
+    <color name="ns_emerald_dark">#0B523F</color>
+    <color name="ns_obsidian">#0E1F1A</color>
+    <color name="ns_ink">#1E302A</color>
+    <color name="ns_muted">#5A6E67</color>
+    <color name="ns_danger">#B91C1C</color>
+    <color name="ns_warning_bg">#FFFDF5</color>
+    <color name="ns_warning_border">#E8DFB8</color>
+    <color name="ns_mint">#A7F3D0</color>
+    <color name="ns_white">#FFFFFF</color>
+</resources>

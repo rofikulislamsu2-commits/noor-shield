@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.NoorShield" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/ns_emerald</item>
+        <item name="colorPrimaryVariant">@color/ns_emerald_dark</item>
+        <item name="colorOnPrimary">@color/ns_white</item>
+        <item name="colorSecondary">@color/ns_obsidian</item>
+        <item name="android:windowBackground">@color/ns_bg</item>
+        <item name="android:statusBarColor">@color/ns_obsidian</item>
+        <item name="android:navigationBarColor">@color/ns_surface</item>
+    </style>
+
+    <style name="Theme.NoorShield.Dark" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/ns_obsidian</item>
+        <item name="android:statusBarColor">@color/ns_obsidian</item>
+        <item name="android:navigationBarColor">@color/ns_obsidian</item>
+    </style>
+</resources>

@@ -64,14 +64,35 @@ jobs:
           echo "/opt/gradle-8.7/bin" >> "$GITHUB_PATH"
           rm -f /tmp/gradle-8.7-bin.zip
 
-      - name: Build Debug APK
+      - name: Generate Release Signing Key
+        shell: bash
+        run: |
+          KEYSTORE_PATH="/tmp/noor-shield-release.jks"
+          KEY_PASS="$(openssl rand -hex 16)"
+          keytool -genkeypair -v \
+            -keystore "$KEYSTORE_PATH" \
+            -alias noorshield \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -storepass "$KEY_PASS" \
+            -keypass "$KEY_PASS" \
+            -dname "CN=Noor Shield, O=Noor Shield Personal, C=BD"
+          echo "KEYSTORE_PATH=$KEYSTORE_PATH" >> "$GITHUB_ENV"
+          echo "KEYSTORE_PASSWORD=$KEY_PASS" >> "$GITHUB_ENV"
+          echo "KEY_ALIAS=noorshield" >> "$GITHUB_ENV"
+          echo "KEY_PASSWORD=$KEY_PASS" >> "$GITHUB_ENV"
+
+      - name: Build Signed Release APK
         working-directory: android-app
         shell: bash
-        run: gradle --no-daemon assembleDebug
+        run: |
+          gradle --no-daemon assembleRelease
+          ls -lh app/build/outputs/apk/release/
 
-      - name: Upload APK artifact
+      - name: Upload Signed Release APK
         uses: actions/upload-artifact@v4
         with:
-          name: noor-shield-apk
-          path: android-app/app/build/outputs/apk/debug/app-debug.apk
+          name: noor-shield-release-apk
+          path: android-app/app/build/outputs/apk/release/app-release.apk
           retention-days: 30
